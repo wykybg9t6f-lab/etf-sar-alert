@@ -54,13 +54,25 @@ def parse_hm(text):
 
 
 def in_session(now, cfg):
+    """仅在 A 股开盘时段运行：周一至周五 09:30-11:30、13:00-15:00，
+    仅收盘时段（最后一个 session）后保留 post_close_grace_minutes 用于处理收盘 K 线。"""
     if now.weekday() >= 5:
         return False
-    start = now.replace(hour=parse_hm(cfg["session_start"])[0], minute=parse_hm(cfg["session_start"])[1],
-                        second=0, microsecond=0)
-    end = now.replace(hour=parse_hm(cfg["session_end"])[0], minute=parse_hm(cfg["session_end"])[1],
-                      second=59, microsecond=0)
-    return start <= now <= end
+    cur = now.hour * 60 + now.minute + now.second / 60
+    sessions = cfg.get("sessions") or [[cfg.get("session_start"), cfg.get("session_end")]]
+    grace = cfg.get("post_close_grace_minutes", 0)
+    # 仅对收盘最晚的时段应用盘后宽限，午休不宽限
+    last_idx = max(
+        range(len(sessions)),
+        key=lambda i: parse_hm(sessions[i][1])[0] * 60 + parse_hm(sessions[i][1])[1],
+    )
+    for i, (s, e) in enumerate(sessions):
+        sh, sm = parse_hm(s)
+        eh, em = parse_hm(e)
+        end = eh * 60 + em + (grace if i == last_idx else 0)
+        if sh * 60 + sm <= cur <= end:
+            return True
+    return False
 
 
 def bar_time(t):

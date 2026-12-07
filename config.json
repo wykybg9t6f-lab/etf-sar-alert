@@ -23,8 +23,8 @@
     "rel_tolerance": 0.01
   },
   "schedule": {
-    "session_start": "09:30",
-    "session_end": "15:10",
+    "sessions": [["09:30", "11:30"], ["13:00", "15:00"]],
+    "post_close_grace_minutes": 10,
     "bar_close_buffer_seconds": 8
   },
   "providers": [
