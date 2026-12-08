@@ -2,14 +2,8 @@ name: ETF SAR Alert
 
 on:
   schedule:
-    # 仅 A 股开盘时段触发（北京时间，周一至周五），已换算为 UTC：
-    # 09:30-11:30 -> UTC 01:30-03:30 ； 13:00-15:10 -> UTC 05:00-07:10
-    - cron: "30-59/5 1 * * 1-5"
-    - cron: "*/5 2 * * 1-5"
-    - cron: "0-30/5 3 * * 1-5"
-    - cron: "*/5 5 * * 1-5"
-    - cron: "*/5 6 * * 1-5"
-    - cron: "0-10/5 7 * * 1-5"
+    # [RE-REGISTER v2] 强制调度器重新注册的探针：每 5 分钟触发，确认 schedule 是否恢复。非开盘时段脚本会自动秒退。验证后恢复为开盘时段 cron。
+    - cron: "*/5 * * * *"
   workflow_dispatch:
     inputs:
       force:
