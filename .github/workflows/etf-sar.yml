@@ -2,8 +2,8 @@ name: ETF SAR Alert
 
 on:
   schedule:
-    # [DIAG] 临时高频触发，诊断 schedule 是否生效，验证后恢复
-    - cron: "*/2 * * * *"
+    # [DIAG] 临时触发诊断 schedule 是否生效，验证后恢复为开盘时段 cron
+    - cron: "*/5 * * * *"
   workflow_dispatch:
     inputs:
       force:
