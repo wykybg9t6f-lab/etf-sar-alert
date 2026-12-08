@@ -1,9 +1,8 @@
 name: ETF SAR Alert
 
 on:
-  schedule:
-    # [RE-REGISTER v2] 强制调度器重新注册的探针：每 5 分钟触发，确认 schedule 是否恢复。非开盘时段脚本会自动秒退。验证后恢复为开盘时段 cron。
-    - cron: "*/5 * * * *"
+  # GitHub 自带 schedule 对本账号不派发任务（已确认），改用外部 cron 调用 workflow_dispatch API 触发。
+  # 脚本内置交易时段判断，非开盘时段自动秒退，不发消息。
   workflow_dispatch:
     inputs:
       force:
